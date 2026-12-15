@@ -1,0 +1,121 @@
+# PinPoint FDC
+
+A WarDogs artillery calculator for the PC game, by Blitz Hacker.
+
+Pick your gun and your target and it tells you where to point the L81 mortar or the SPH-2 and what to set on the sight.
+
+It's one file. No installer, nothing else you need to download.
+
+## Download
+
+Grab the newest version from the [Releases page](../../releases/latest). There are two downloads, and you only need one. If you're new to PinPoint, start with the full app.
+
+### PinPoint FDC (the full app)
+
+`PinPointFDC.exe`, about 185 MB
+
+* The real in-game maps built in. Drag your gun and target around, zoom in, see ranges, drill towers, firing spots and where your rounds landed.
+* A large copy of the gunner sight set to your shot.
+* The Firing Solution window that floats over your game.
+* All the settings: your own hotkeys, map layers, window options.
+* Optional HD maps: the sharpest map pictures everywhere, as an extra download (about 380 MB) you can switch on and off in Settings.
+
+This is the one to start with. Everything is in it, on one screen or two, and it's where you set up your hotkeys.
+
+### PinPoint FDC Lite
+
+`PinPointFDC-Lite.exe`, about 40 MB
+
+A minimalist version for when you already know your way around the full app.
+
+* Only the Firing Solution window. No map, no big sight, nothing else on screen.
+* You copy coordinates from the game and it shows you what to set.
+* It sits next to your clock when you don't need it. Right click the icon there for team colors, the tutorial, updates and the guide.
+
+Pick this one once you're comfortable with PinPoint and only need the small window, or want a much smaller download.
+
+Both give you exactly the same numbers. Saved targets, logging impacts, reading your hull, New Match and the tutorial work in both. They share the same settings, so you can switch any time, but only one of them runs at once. Hotkeys are changed in the full app.
+
+### Running it
+
+You need Windows 10 or 11 (64 bit). Versions for Linux and macOS are in the works but not out yet. Put the file wherever you like and double click it.
+
+To get a newer version, click **Check for Updates** in Settings (in the Lite, right click its icon), or turn on **Check for updates automatically** there and PinPoint will ask you when there's a new one. It shows you what's new, the download size and the checksum, and only downloads if you say so. If you dismiss it, it won't bring up that version again, so you'd get that one with Check for Updates whenever you like. You can also just download the new file from here and swap it in. Your settings carry over either way. Copies older than 4.3.59 can't update themselves, so swap those by hand.
+
+Windows may show a blue "Windows protected your PC" box the first time, because it doesn't know the file yet. Check your copy first (see below), then click **More info** and **Run anyway**.
+
+New to it? The app has a full guide built in, plus a tutorial you can play through.
+
+## Patch notes
+
+Everything that changed, version by version, is in [CHANGELOG.md](CHANGELOG.md).
+
+## Privacy
+
+**PinPoint runs completely on your own PC. Nothing about you, your PC or your game is ever sent anywhere.** There's no account, no ads, no tracking, no usage stats and no crash reports.
+
+I'm picky about what programs do on my machine, so here's the full list for this one.
+
+### When it goes online
+
+Only for updates and the HD maps, and only if you want it to.
+
+* Automatic checks are off until you turn them on in Settings (in the Lite, in the menu of its icon). Even then it asks before it downloads a new version.
+* The Check for Updates button checks once, when you click it.
+* The HD maps are off until you switch them on in the full app's Settings. It tells you how big the download is and asks first.
+* All it does is download from this GitHub page: a short file that says what the newest version is, the new version itself if you take it, and the HD maps if you want them. It doesn't send your settings or anything about your PC. The HD maps have to fit your version, so the address it asks for them names that version. GitHub sees your IP address, just like when you open this page in a browser.
+* Copies older than 4.3.59 don't have the update feature, so they never go online at all.
+
+### What it saves
+
+One small text file on your PC, plus a backup copy of it, in `%LocalAppData%\PinPointFDC`. You can open it, read it or delete it whenever you want.
+
+| What's in it | When it's saved |
+| --- | --- |
+| Your options: team color, language, hotkeys, map, weapon, map layers, where your windows sit and how big they are | When you change them and when you close PinPoint |
+| Your last gun, target and Control Zone on each map | When you set them |
+| Recent targets and your saved targets, with the names you gave them and the time you set them | When you set or save one |
+| Where an old version is waiting to be deleted | When you update, until it's gone |
+| The version you told it not to bring up again | When you dismiss the update card |
+| That the HD maps file still has to be deleted | When you switch them off, until it's gone |
+| A few height readings from the game's screen and the size of that screen, used to fine tune your gun position | When you read your hull and the height is in the picture |
+
+Four more things end up on your PC, and only when you ask for them:
+
+* The user guide (a web page in that same folder) when you open it.
+* A picture of the quick guide if you click Save as Picture.
+* The new version, next to the one you're running, when you update. It takes the old one's place, and the old one is deleted as soon as the new one has started.
+* The HD maps, one file of about 380 MB in that same folder, when you switch them on. Switching them off deletes it.
+
+The rounds you log are never saved. They're gone when you start a new match or close the app.
+
+### What it looks at while it's running
+
+None of this is saved or sent. It's used on the spot and forgotten.
+
+* **Your clipboard**, only while it's waiting for coordinates you're about to copy or for a screenshot of your tank's gauge. Anything else you copy is ignored.
+* **A small piece of the game's screen** around the tank gauge, only when you press the key for it.
+* **Which window is in front**, so the hotkeys and the floating windows know when you're in the game.
+* **One Windows setting**, the one that decides who gets your Print Screen key. It only reads it and never changes it.
+
+PinPoint never reads or changes the game's memory or files.
+
+### Getting rid of it
+
+Delete the program file and the `%LocalAppData%\PinPointFDC` folder. If you updated and never opened the new version, there's also a file ending in `.old-version` next to the program. That's all there is.
+
+## Is my copy real?
+
+This page is the only official place to get PinPoint FDC. If you got it anywhere else, check it before you run it.
+
+1. Every release lists the SHA-256 of each file. Open PowerShell in your download folder, run `Get-FileHash PinPointFDC.exe` and compare the two.
+2. Every release is also signed. Put [Verify-PinPoint.ps1](Verify-PinPoint.ps1) next to the file, right click it and pick **Run with PowerShell**. It should say GENUINE.
+3. The key it shows should be `2097-44E5-5249-38FE-0ECF`.
+
+PinPoint never asks for admin rights, a login or money, and it never asks you to turn off your antivirus. If yours does, it isn't PinPoint.
+
+## Credits and license
+
+Made by Blitz Hacker. The license is in [LICENSE](LICENSE), and [NOTICE](NOTICE) says what it covers. You're welcome to pass along the original signed files as they are.
+
+PinPoint FDC is a fan made tool. It isn't affiliated with WarDogs or its developer.

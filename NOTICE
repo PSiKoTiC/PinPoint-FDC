@@ -1,0 +1,87 @@
+PinPoint FDC
+Copyright (C) 2026 Blitz Hacker
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License version 3 as published by the Free Software Foundation, together with the additional terms below, which are
+added under section 7 of that license. The license text is in the file LICENSE. The program shows this notice and the
+license in its guide (HOW TO USE, LICENSE).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+ADDITIONAL TERMS (GNU GPL version 3, section 7)
+
+1. Author attribution (section 7(b)). Every copy of this program, and every work that contains or is based on any part
+   of it, in source or object form, must preserve the author attribution "PinPoint FDC by Blitz Hacker":
+   a. a work with an interactive user interface must show the line "Based on PinPoint FDC by Blitz Hacker" (an
+      unmodified copy: "PinPoint FDC by Blitz Hacker") among its Appropriate Legal Notices, in a place a user can reach
+      from its main interface without special knowledge, such as an About, Credits, Help or License view;
+   b. source code must keep this NOTICE file, or its full text, and the copyright and license lines at the top of the
+      source files that carry them;
+   c. documentation that lists authors or credits must list "PinPoint FDC by Blitz Hacker".
+
+2. Origin (section 7(c)). Nobody may present a modified version as Blitz Hacker's original release, or as made or
+   endorsed by Blitz Hacker. A modified version must be marked in reasonable ways as different from the original: its
+   name or version label must say that it is modified, or that it is based on PinPoint FDC.
+
+3. Additional permission: sharing unmodified copies. An unmodified copy of an official release executable, signed by
+   Blitz Hacker (its release signature checks GENUINE in the program or with Verify-PinPoint.ps1), may be conveyed
+   without its Corresponding Source. Everything else conveyed in object form follows section 6 of the license.
+
+
+THIRD-PARTY MATERIAL (not covered by the license above)
+
+Blitz Hacker licenses only Blitz Hacker's own work. The program also contains, or is derived from, material that belongs
+to others. It is NOT licensed by Blitz Hacker under the GPL or the terms above; it stays under its owners' terms, and reusing it needs their permission:
+
+- The .NET runtime and WPF (dotnet/coreclr and dotnet/wpf, MIT License, Copyright (c) .NET Foundation and
+  Contributors): the double-parsing tables and the NUMBER-to-double conversion that
+  native/crates/pinpoint-core/src/netcompat.rs follows, so the native build reads numbers exactly as the C# app does,
+  and the NUMBER-to-decimal conversion native/crates/pinpoint-app/src/settings.rs follows to read settings.json;
+  WPF's "Global User Interface" composite font (its family maps, in native/crates/pinpoint-text/src/wpf_fallback.rs)
+  and its font fallback and Display-mode text rules that native/crates/pinpoint-text/src/fallback.rs and
+  native/crates/pinpoint-win/src/dwrite.rs follow, so the native build draws every character with the font the C# app
+  used; WPF's character classification tables (generated into native/crates/pinpoint-text/src/wpfclass.rs from WPF
+  itself) and the text formatting of its TextFormatter (TextStore, TypefaceMap, TextAnalyzer, FullTextLine, TextMetrics,
+  FormattedTextSymbols) that native/crates/pinpoint-text/src/formatter.rs and native/crates/pinpoint-win/src/shaping.rs
+  follow, so the native build breaks, measures and places text exactly as the C# app did; the typography
+  availability test of its font layout info and OpenType layout engine (FontFaceLayoutInfo, OpenTypeLayout, the
+  coverage checks of its GSUB/GPOS subtables) that native/crates/pinpoint-text/src/otlayout.rs follows, and
+  TextBlock's measuring and rendering of its lines that native/crates/pinpoint-ui/src/text.rs follows;
+  and WPF's layout algorithms (Grid's cell measuring, span distribution, star resolution and rounding, and the
+  FrameworkElement, Border, panel and scrolling rules) that native/crates/pinpoint-ui follows (grid.rs, layout.rs,
+  render.rs), with its LayoutManager and property metadata (layout.rs, meta.rs), its TextBoxView and TextEditor
+  (textview.rs, editor.rs), its KeyboardNavigation (nav.rs), its keyboard focus and key routing (focus.rs, keys.rs:
+  KeyboardDevice, FocusManager, the controls' key handlers, ItemsControl's item navigation), its adorners and focus
+  visual (adorner.rs), its mouse (mouse.rs: MouseDevice, the window's mouse input provider, the routed mouse events
+  and the controls' mouse handlers - ButtonBase, RepeatButton, Thumb, Track, ScrollBar, Slider, ListBox, ListBoxItem,
+  ScrollViewer, the TextBox's TextEditorMouse - and the InputManager's hit-test invalidation), its TextSearch
+  (textsearch.rs), its popups and tooltips (popup.rs, tooltip.rs, source.rs, events.rs: Popup, PopupRoot, the popup
+  window's placement and sizing, PopupControlService, ToolTip, ToolTipService, each window's mouse input provider),
+  its context menus (menu.rs, contextmenu.rs: ContextMenu, MenuBase, MenuItem, ContextMenuService,
+  TextEditorContextMenu, AccessText and AccessKeyManager's typed keys, and the Aero2 theme's ContextMenu,
+  MenuScrollViewer and MenuItem templates with its SystemDropShadowChrome in themes.rs), Grid's shared size groups
+  (grid.rs: DefinitionBase's SharedSizeScope and SharedSizeState), the layout manager's SizeChanged chain (layout.rs)
+  and its hit testing
+  (hittest.rs: Visual.HitTestPoint, UIElement.InputHitTest, the controls' HitTestCore, TextBlock's content host), its
+  ItemContainerGenerator and VirtualizingStackPanel (items.rs, vsp.rs) and its dispatcher priorities and timers
+  (dispatch.rs), so the native build lays out and runs its windows exactly as the C# app's. Where .NET Framework 4.8, which the C# app runs on, differs from dotnet/wpf,
+  the native build follows 4.8 (its sources are published as the Microsoft Reference Source, microsoft/referencesource,
+  MIT License, Copyright (c) Microsoft Corporation). Under the MIT License: "Permission is hereby granted, free of
+  charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+  publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions: The above copyright notice and this permission notice
+  shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+  WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+  FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+  OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+- The Selawik and Cascadia Mono fonts (Copyright (c) Microsoft Corporation) and the Barlow font (Copyright 2017 The
+  Barlow Project Authors, https://github.com/jpt/barlow), each under the SIL Open Font License 1.1 (its text in
+  build/fonts beside them), embedded unmodified in the Linux and macOS builds only, where Windows' Segoe UI, Cascadia
+  Mono and Bahnschrift are not installed. The fonts keep their own license: they may be used, shared and
+  bundled with the program, but not sold by themselves.
+- WarDogs and its maps belong to their developer. PinPoint FDC is an unofficial fan tool, not affiliated with the game or
+  its developer.
