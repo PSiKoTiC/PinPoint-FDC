@@ -2,6 +2,12 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.3.64
+
+*December 15, 2026*
+
+* PinPoint has a new license. It's still free to use, and you can still share it with anyone for free. You just can't change it, sell it or pass it off as your own.
+
 ## 4.3.63
 
 *December 15, 2026*

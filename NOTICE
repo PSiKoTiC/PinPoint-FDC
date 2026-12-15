@@ -1,39 +1,14 @@
-PinPoint FDC
-Copyright (C) 2026 Blitz Hacker
+PinPoint FDC by Blitz Hacker
+Copyright (C) 2026 Blitz Hacker. All rights reserved.
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
-License version 3 as published by the Free Software Foundation, together with the additional terms below, which are
-added under section 7 of that license. The license text is in the file LICENSE. The program shows this notice and the
-license in its guide (HOW TO USE, LICENSE).
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
-warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+PinPoint FDC is free to use and free to share, unchanged. The terms are in the file LICENSE. The program shows this notice
+and the license in its guide (HOW TO USE, LICENSE).
 
 
-ADDITIONAL TERMS (GNU GPL version 3, section 7)
-
-1. Author attribution (section 7(b)). Every copy of this program, and every work that contains or is based on any part
-   of it, in source or object form, must preserve the author attribution "PinPoint FDC by Blitz Hacker":
-   a. a work with an interactive user interface must show the line "Based on PinPoint FDC by Blitz Hacker" (an
-      unmodified copy: "PinPoint FDC by Blitz Hacker") among its Appropriate Legal Notices, in a place a user can reach
-      from its main interface without special knowledge, such as an About, Credits, Help or License view;
-   b. source code must keep this NOTICE file, or its full text, and the copyright and license lines at the top of the
-      source files that carry them;
-   c. documentation that lists authors or credits must list "PinPoint FDC by Blitz Hacker".
-
-2. Origin (section 7(c)). Nobody may present a modified version as Blitz Hacker's original release, or as made or
-   endorsed by Blitz Hacker. A modified version must be marked in reasonable ways as different from the original: its
-   name or version label must say that it is modified, or that it is based on PinPoint FDC.
-
-3. Additional permission: sharing unmodified copies. An unmodified copy of an official release executable, signed by
-   Blitz Hacker (its release signature checks GENUINE in the program or with Verify-PinPoint.ps1), may be conveyed
-   without its Corresponding Source. Everything else conveyed in object form follows section 6 of the license.
-
-
-THIRD-PARTY MATERIAL (not covered by the license above)
+THIRD-PARTY MATERIAL (not covered by PinPoint FDC's license)
 
 Blitz Hacker licenses only Blitz Hacker's own work. The program also contains, or is derived from, material that belongs
-to others. It is NOT licensed by Blitz Hacker under the GPL or the terms above; it stays under its owners' terms, and reusing it needs their permission:
+to others. It stays under its owners' terms, quoted below where they ask for it:
 
 - The .NET runtime and WPF (dotnet/coreclr and dotnet/wpf, MIT License, Copyright (c) .NET Foundation and
   Contributors): the double-parsing tables and the NUMBER-to-double conversion that

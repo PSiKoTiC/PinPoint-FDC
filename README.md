@@ -116,6 +116,6 @@ PinPoint never asks for admin rights, a login or money, and it never asks you to
 
 ## Credits and license
 
-Made by Blitz Hacker. The license is in [LICENSE](LICENSE), and [NOTICE](NOTICE) says what it covers. You're welcome to pass along the original signed files as they are.
+Made by Blitz Hacker. PinPoint is free to use, and you're welcome to pass along the original signed files as they are. Please don't change it, sell it or pass it off as your own. The full terms are in [LICENSE](LICENSE), and [NOTICE](NOTICE) lists the parts that belong to others.
 
 PinPoint FDC is a fan made tool. It isn't affiliated with WarDogs or its developer.
