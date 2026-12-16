@@ -2,6 +2,13 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.4.1
+
+*December 16, 2026*
+
+* Linux fix. Restart Now after an update could bring the old version back.
+* If you already have 4.4.0 on Linux, skip Restart Now this one time. Close PinPoint after the update and open it again yourself.
+
 ## 4.4.0
 
 *December 16, 2026*
