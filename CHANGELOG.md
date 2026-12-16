@@ -2,6 +2,20 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.4.0
+
+*December 16, 2026*
+
+* PinPoint is now on Linux too! There's a Linux version of the full app and of the Lite. They do what the Windows versions do, and they update themselves the same way. Made for KDE Plasma.
+* New: UI Scaling. Drag the slider in Settings to make the text and the windows bigger or smaller. In the Lite, right click its icon.
+* Mortar fix. Your mortar's position is now used exactly where you put it, so your first shot should land closer.
+* Firing solution updates for AIM ON TOP with the SPH-2, most of all on the low arc.
+* Shells now count as flying through the power line towers, like they do in game.
+* Far fewer "structure in arc" warnings. You only get one now when something stands well short of your target.
+* The floating windows always stay clear of your tank's tilt picture, however big you make them.
+* Firing Spots is gone. It was rarely used, and it needed a complete redo to be any good.
+* The guide says how to copy a mortar's position the right way, and where to find PinPoint's page.
+
 ## 4.3.64
 
 *December 15, 2026*

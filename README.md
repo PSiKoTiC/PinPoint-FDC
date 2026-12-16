@@ -1,6 +1,6 @@
 # PinPoint FDC
 
-A WarDogs artillery calculator for the PC game, by Blitz Hacker.
+A WarDogs artillery calculator for the PC game, by Blitz Hacker. For Windows and Linux.
 
 Pick your gun and your target and it tells you where to point the L81 mortar or the SPH-2 and what to set on the sight.
 
@@ -8,41 +8,59 @@ It's one file. No installer, nothing else you need to download.
 
 ## Download
 
-Grab the newest version from the [Releases page](../../releases/latest). There are two downloads, and you only need one. If you're new to PinPoint, start with the full app.
+Grab the newest version from the [Releases page](../../releases/latest). There's a full app and a Lite, each for Windows and for Linux. You only need one file. If you're new to PinPoint, start with the full app.
+
+| | Windows | Linux | Size |
+| --- | --- | --- | --- |
+| **The full app** | `PinPointFDC.exe` | `PinPointFDC-Linux` | about 185 MB |
+| **The Lite** | `PinPointFDC-Lite.exe` | `PinPointFDC-Lite-Linux` | about 40 MB |
+
+The Windows and Linux versions do the same things and give you the same numbers.
 
 ### PinPoint FDC (the full app)
 
-`PinPointFDC.exe`, about 185 MB
-
-* The real in-game maps built in. Drag your gun and target around, zoom in, see ranges, drill towers, firing spots and where your rounds landed.
+* The real in-game maps built in. Drag your gun and target around, zoom in, see ranges, drill towers and where your rounds landed.
 * A large copy of the gunner sight set to your shot.
 * The Firing Solution window that floats over your game.
-* All the settings: your own hotkeys, map layers, window options.
+* All the settings: your own hotkeys, map layers, window options, and UI Scaling to make everything bigger or smaller.
 * Optional HD maps: the sharpest map pictures everywhere, as an extra download (about 380 MB) you can switch on and off in Settings.
 
 This is the one to start with. Everything is in it, on one screen or two, and it's where you set up your hotkeys.
 
 ### PinPoint FDC Lite
 
-`PinPointFDC-Lite.exe`, about 40 MB
-
 A minimalist version for when you already know your way around the full app.
 
 * Only the Firing Solution window. No map, no big sight, nothing else on screen.
 * You copy coordinates from the game and it shows you what to set.
-* It sits next to your clock when you don't need it. Right click the icon there for team colors, the tutorial, updates and the guide.
+* It sits next to your clock when you don't need it. Right click the icon there for team colors, UI scaling, the tutorial, updates and the guide.
 
 Pick this one once you're comfortable with PinPoint and only need the small window, or want a much smaller download.
 
 Both give you exactly the same numbers. Saved targets, logging impacts, reading your hull, New Match and the tutorial work in both. They share the same settings, so you can switch any time, but only one of them runs at once. Hotkeys are changed in the full app.
 
-### Running it
+### Running it on Windows
 
-You need Windows 10 or 11 (64 bit). Versions for Linux and macOS are in the works but not out yet. Put the file wherever you like and double click it.
+You need Windows 10 or 11 (64 bit). Put the file wherever you like and double click it.
+
+Windows may show a blue "Windows protected your PC" box the first time, because it doesn't know the file yet. Check your copy first (see below), then click **More info** and **Run anyway**.
+
+### Running it on Linux
+
+You need a 64 bit Linux from 2024 or newer, like Fedora 40 or Ubuntu 24.04. This is a real Linux program, so don't run it through Wine.
+
+1. Put the file wherever you like. Right click it, open **Properties**, then **Permissions**, and allow it to run as a program.
+2. Double click it. After the first start it's in your desktop's menu with its own icon.
+
+It's made for KDE Plasma. There it stays over the game, full screen too, and reads your hull with one key (Ctrl+H). On other desktops you take a screenshot of the tank picture for that, and if the game covers PinPoint, run the game in a window.
+
+This is the first Linux version, so you might still run into a rough edge or two.
+
+### Getting a newer version
 
 To get a newer version, click **Check for Updates** in Settings (in the Lite, right click its icon), or turn on **Check for updates automatically** there and PinPoint will ask you when there's a new one. It shows you what's new, the download size and the checksum, and only downloads if you say so. If you dismiss it, it won't bring up that version again, so you'd get that one with Check for Updates whenever you like. You can also just download the new file from here and swap it in. Your settings carry over either way. Copies older than 4.3.59 can't update themselves, so swap those by hand.
 
-Windows may show a blue "Windows protected your PC" box the first time, because it doesn't know the file yet. Check your copy first (see below), then click **More info** and **Run anyway**.
+A version for macOS is in the works but not out yet.
 
 New to it? The app has a full guide built in, plus a tutorial you can play through.
 
@@ -68,11 +86,11 @@ Only for updates and the HD maps, and only if you want it to.
 
 ### What it saves
 
-One small text file on your PC, plus a backup copy of it, in `%LocalAppData%\PinPointFDC`. You can open it, read it or delete it whenever you want.
+One small text file on your PC, plus a backup copy of it, in `%LocalAppData%\PinPointFDC` (on Linux in `~/.config/pinpointfdc`). You can open it, read it or delete it whenever you want.
 
 | What's in it | When it's saved |
 | --- | --- |
-| Your options: team color, language, hotkeys, map, weapon, map layers, where your windows sit and how big they are | When you change them and when you close PinPoint |
+| Your options: team color, language, hotkeys, map, weapon, map layers, UI scaling, where your windows sit and how big they are | When you change them and when you close PinPoint |
 | Your last gun, target and Control Zone on each map | When you set them |
 | Recent targets and your saved targets, with the names you gave them and the time you set them | When you set or save one |
 | Where an old version is waiting to be deleted | When you update, until it's gone |
@@ -87,6 +105,8 @@ Four more things end up on your PC, and only when you ask for them:
 * The new version, next to the one you're running, when you update. It takes the old one's place, and the old one is deleted as soon as the new one has started.
 * The HD maps, one file of about 380 MB in that same folder, when you switch them on. Switching them off deletes it.
 
+On Linux it also adds itself to your desktop's menu: a small entry and its icon in `~/.local/share`, so you can start it from there.
+
 The rounds you log are never saved. They're gone when you start a new match or close the app.
 
 ### What it looks at while it's running
@@ -96,7 +116,7 @@ None of this is saved or sent. It's used on the spot and forgotten.
 * **Your clipboard**, only while it's waiting for coordinates you're about to copy or for a screenshot of your tank's gauge. Anything else you copy is ignored.
 * **A small piece of the game's screen** around the tank gauge, only when you press the key for it.
 * **Which window is in front**, so the hotkeys and the floating windows know when you're in the game.
-* **One Windows setting**, the one that decides who gets your Print Screen key. It only reads it and never changes it.
+* **One Windows setting**, the one that decides who gets your Print Screen key. It only reads it and never changes it. On Linux it asks KDE whether one of PinPoint's keys is already taken.
 
 PinPoint never reads or changes the game's memory or files.
 
@@ -104,12 +124,14 @@ PinPoint never reads or changes the game's memory or files.
 
 Delete the program file and the `%LocalAppData%\PinPointFDC` folder. If you updated and never opened the new version, there's also a file ending in `.old-version` next to the program. That's all there is.
 
+On Linux, delete the program file and the `~/.config/pinpointfdc` folder, and the files called `pinpointfdc` in `~/.local/share/applications` and `~/.local/share/icons`.
+
 ## Is my copy real?
 
-This page is the only official place to get PinPoint FDC. If you got it anywhere else, check it before you run it.
+The only official place to get PinPoint FDC is this page: [github.com/PSiKoTiC/PinPoint-FDC](https://github.com/PSiKoTiC/PinPoint-FDC). If you got it anywhere else, or you're reading this on another page, check your copy before you run it.
 
-1. Every release lists the SHA-256 of each file. Open PowerShell in your download folder, run `Get-FileHash PinPointFDC.exe` and compare the two.
-2. Every release is also signed. Put [Verify-PinPoint.ps1](Verify-PinPoint.ps1) next to the file, right click it and pick **Run with PowerShell**. It should say GENUINE.
+1. Every release lists the SHA-256 of each file. Open PowerShell in your download folder, run `Get-FileHash PinPointFDC.exe` and compare the two. On Linux, open a terminal there and run `sha256sum PinPointFDC-Linux`.
+2. Every release is also signed. Put [Verify-PinPoint.ps1](Verify-PinPoint.ps1) next to the file, right click it and pick **Run with PowerShell**. It should say GENUINE. On Linux, the full app shows GENUINE in its bottom right corner.
 3. The key it shows should be `2097-44E5-5249-38FE-0ECF`.
 
 PinPoint never asks for admin rights, a login or money, and it never asks you to turn off your antivirus. If yours does, it isn't PinPoint.
