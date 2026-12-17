@@ -58,7 +58,14 @@ This is the first Linux version, so you might still run into a rough edge or two
 
 ### Getting a newer version
 
-To get a newer version, click **Check for Updates** in Settings (in the Lite, right click its icon), or turn on **Check for updates automatically** there and PinPoint will ask you when there's a new one. It shows you what's new, the download size and the checksum, and only downloads if you say so. If you dismiss it, it won't bring up that version again, so you'd get that one with Check for Updates whenever you like. You can also just download the new file from here and swap it in. Your settings carry over either way. Copies older than 4.3.59 can't update themselves, so swap those by hand.
+PinPoint can update itself:
+
+* **When you want to:** click **Check for Updates** in Settings. In the Lite, right click its icon.
+* **On its own:** turn on **Check for updates automatically** in the same place. PinPoint then asks you when there's a new one.
+
+It shows you what's new, the download size and the checksum, and only downloads if you say so. If you dismiss a version, it won't bring that one up again. You can still get it with Check for Updates.
+
+You can also download the new file from here and swap it in. Your settings carry over either way. Copies older than 4.3.59 can't update themselves, so swap those by hand.
 
 A version for macOS is in the works but not out yet.
 
@@ -86,24 +93,34 @@ Only for updates and the HD maps, and only if you want it to.
 
 ### What it saves
 
-One small text file on your PC, plus a backup copy of it, in `%LocalAppData%\PinPointFDC` (on Linux in `~/.config/pinpointfdc`). You can open it, read it or delete it whenever you want.
+PinPoint keeps one small settings file on your PC, so everything is how you left it when you open it again.
 
 | What's in it | When it's saved |
 | --- | --- |
-| Your options: team color, language, hotkeys, map, weapon, map layers, UI scaling, where your windows sit and how big they are | When you change them and when you close PinPoint |
+| Your settings: team color, language, hotkeys, map, weapon, map layers, UI scaling, and where your windows are | When you change one, and when you close PinPoint |
 | Your last gun, target and Control Zone on each map | When you set them |
-| Recent targets and your saved targets, with the names you gave them and the time you set them | When you set or save one |
-| Where an old version is waiting to be deleted | When you update, until it's gone |
-| The version you told it not to bring up again | When you dismiss the update card |
-| That the HD maps file still has to be deleted | When you switch them off, until it's gone |
-| A few height readings from the game's screen and the size of that screen, used to fine tune your gun position | When you read your hull and the height is in the picture |
+| Your saved targets and the names you gave them | When you save a target |
+| Your last ten targets and the time you set them | When you set a target |
+| Your screen size and a few height numbers, used to place your gun more exactly | When PinPoint reads your hull |
+| A flag that you dismissed an update, so it won't ask again | When you click Dismiss |
+| A flag that the old version is queued to be deleted | When you update |
+| A flag that the HD maps are queued to be deleted | When you turn HD maps off while the file is in use |
 
-Four more things end up on your PC, and only when you ask for them:
+Anything that's queued is deleted the next time PinPoint starts, and its flag is cleared.
 
-* The user guide (a web page in that same folder) when you open it.
-* A picture of the quick guide if you click Save as Picture.
-* The new version, next to the one you're running, when you update. It takes the old one's place, and the old one is deleted as soon as the new one has started.
-* The HD maps, one file of about 380 MB in that same folder, when you switch them on. Switching them off deletes it.
+There's a backup copy right next to it in case the file gets damaged.
+
+It's plain text, so you can open it, read it or delete it whenever you want:
+
+* On Windows it's in `%LocalAppData%\PinPointFDC`
+* On Linux it's in `~/.config/pinpointfdc`
+
+A few other files are only saved when you ask for them:
+
+* **The user guide**, when you open it. It's a web page in that same folder.
+* **A picture of the quick guide**, if you click Save as Picture.
+* **A new version**, when you update. It takes the old one's place, and the old one is deleted as soon as the new one has started.
+* **The HD maps**, when you switch them on. One file of about 380 MB in that same folder. Switching them off deletes it.
 
 On Linux it also adds itself to your desktop's menu: a small entry and its icon in `~/.local/share`, so you can start it from there.
 
@@ -116,7 +133,8 @@ None of this is saved or sent. It's used on the spot and forgotten.
 * **Your clipboard**, only while it's waiting for coordinates you're about to copy or for a screenshot of your tank's gauge. Anything else you copy is ignored.
 * **A small piece of the game's screen** around the tank gauge, only when you press the key for it.
 * **Which window is in front**, so the hotkeys and the floating windows know when you're in the game.
-* **One Windows setting**, the one that decides who gets your Print Screen key. It only reads it and never changes it. On Linux it asks KDE whether one of PinPoint's keys is already taken.
+* **One Windows setting**, the one that decides who gets your Print Screen key. It only reads it and never changes it.
+* **Your hotkeys on KDE.** It asks KDE whether one of PinPoint's keys is already taken. In some games it also borrows its keys from KDE while you play, and hands them back when you leave the game.
 
 PinPoint never reads or changes the game's memory or files.
 

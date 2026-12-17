@@ -2,6 +2,14 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.4.2
+
+*December 16, 2026*
+
+* The guide and the How to Use charts are much easier to follow. Short steps, the keys in the order you press them, and the details tucked away until you want them.
+* Linux fix. PinPoint takes a copy right away now. Before, you had to click its window first.
+* Linux fix. Hotkeys also work when your game runs in the Wayland mode of Wine or Proton on KDE.
+
 ## 4.4.1
 
 *December 16, 2026*
