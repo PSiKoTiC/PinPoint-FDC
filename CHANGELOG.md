@@ -2,6 +2,13 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.4.3
+
+*December 17, 2026*
+
+* Tidier downloads. The releases page starts with a link to each program now, and the pieces PinPoint uses to update itself are out of your way.
+* PinPoint runs lighter on PCs without a working graphics driver.
+
 ## 4.4.2
 
 *December 16, 2026*

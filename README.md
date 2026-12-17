@@ -8,14 +8,14 @@ It's one file. No installer, nothing else you need to download.
 
 ## Download
 
-Grab the newest version from the [Releases page](../../releases/latest). There's a full app and a Lite, each for Windows and for Linux. You only need one file. If you're new to PinPoint, start with the full app.
+Click one of the files below and you get the newest version. There's a full app and a Lite, each for Windows and for Linux. You only need one file. If you're new to PinPoint, start with the full app.
 
 | | Windows | Linux | Size |
 | --- | --- | --- | --- |
-| **The full app** | `PinPointFDC.exe` | `PinPointFDC-Linux` | about 185 MB |
-| **The Lite** | `PinPointFDC-Lite.exe` | `PinPointFDC-Lite-Linux` | about 40 MB |
+| **The full app** | [PinPointFDC.exe](../../releases/latest/download/PinPointFDC.exe) | [PinPointFDC-Linux](../../releases/latest/download/PinPointFDC-Linux) | about 185 MB |
+| **The Lite** | [PinPointFDC-Lite.exe](../../releases/latest/download/PinPointFDC-Lite.exe) | [PinPointFDC-Lite-Linux](../../releases/latest/download/PinPointFDC-Lite-Linux) | about 40 MB |
 
-The Windows and Linux versions do the same things and give you the same numbers.
+The Windows and Linux versions do the same things and give you the same numbers. Older versions are on the [Releases page](../../releases).
 
 ### PinPoint FDC (the full app)
 
