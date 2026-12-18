@@ -15,7 +15,8 @@ compare it with the one Blitz Hacker publishes.
 
 PinPoint FDC is that one file. It has no installer, needs no other file beside it, never asks for administrator rights and
 never asks you to switch your antivirus off: whatever does is not PinPoint, even when a genuine PinPoint starts after it.
-The script names any program file it finds beside the exe: versions up to 4.3.57 could be made to load one.
+The script names any program file it finds beside the exe: versions up to 4.3.57 could be made to load one. It also says
+where the file it checked lies: that must be the one you are about to start.
 
 The program checks itself too (the badge left of the version, bottom right; click it to check another file). A copy
 whose code was rewritten could fake that badge; this script cannot be faked by the copy it checks.
@@ -24,8 +25,12 @@ param([string]$Exe, [switch]$NoPause)
 $PublicKey = 'RUNTMSAAAAD7j+sCBgjzIYSgu9bDWT6E6VxenfmEW4f6uwrpHR1s5UUbGqszdjPfMS9l/24lH9/JIwnHRJ5q/j/J/1z9y7zh'
 $Fingerprint = '2097-44E5-5249-38FE-0ECF'
 
+# (every path below is taken as it is written, -LiteralPath: without it PowerShell reads [ ] in a folder's or a file's name as a
+# pattern, and a folder named "PinPoint [4.4.3]" had the exe of one named "PinPoint 4" checked in its place, until 2026-12-18)
+$checked = ''
 function Done([string]$text, [string]$color, [int]$code) {
   Write-Host $text -ForegroundColor $color
+  if ($checked) { Write-Host "The file checked: $checked" }
   if (-not $NoPause) { Write-Host ''; Read-Host 'Press Enter to close' | Out-Null }
   exit $code
 }
@@ -33,10 +38,11 @@ function Done([string]$text, [string]$color, [int]$code) {
 if (-not $Exe) {
   $Exe = Join-Path $PSScriptRoot 'PinPointFDC.exe'
   $lite = Join-Path $PSScriptRoot 'PinPointFDC-Lite.exe'
-  if (-not (Test-Path $Exe) -and (Test-Path $lite)) { $Exe = $lite }
+  if (-not (Test-Path -LiteralPath $Exe) -and (Test-Path -LiteralPath $lite)) { $Exe = $lite }
 }
-if (-not (Test-Path $Exe)) { Done "NOT FOUND: $Exe" Yellow 2 }
-$Exe = (Resolve-Path $Exe).Path
+if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) { Done "NOT FOUND: $Exe" Yellow 2 }
+$Exe = (Resolve-Path -LiteralPath $Exe).ProviderPath
+$checked = $Exe
 $name = [IO.Path]::GetFileName($Exe)
 $bytes = [IO.File]::ReadAllBytes($Exe)
 $n = $bytes.Length
@@ -58,6 +64,9 @@ try {
   $ec.HashAlgorithm = [Security.Cryptography.CngAlgorithm]::Sha256
   $sigOk = $ec.VerifyData([Text.Encoding]::UTF8.GetBytes($text), [Convert]::FromBase64String($f['signature']))
 } catch { $sigOk = $false }
+# the block is what was signed and nothing else: a line added to it, or its heading changed, is no part of the release
+$whole = [Text.Encoding]::UTF8.GetBytes("PinPoint FDC release signature (Blitz Hacker)`n${text}signature: $($f['signature'])`n")
+if ([Convert]::ToBase64String($whole) -cne [Convert]::ToBase64String($bytes, $content, $len)) { $sigOk = $false }
 if (-not $sigOk) { Done "NOT GENUINE: the signature in $name is not Blitz Hacker's (key $Fingerprint). Do not run this copy." Red 1 }
 
 $sha = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($bytes, 0, $content) | ForEach-Object { $_.ToString('X2') })

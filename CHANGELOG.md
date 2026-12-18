@@ -2,6 +2,17 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.4.4
+
+*December 18, 2026*
+
+* Security update. PinPoint went through a top to bottom security check, and everything it turned up is fixed. Updating is safer if you share your PC, and broken or nasty files get turned away sooner.
+* If you use Verify-PinPoint.ps1 to check your copy, please grab the new one from this page. The old one could be fooled by some folder names.
+* Code speed optimizations. You'll notice it most when PinPoint reads your tank's tilt.
+* Long warnings on the map go onto a second line now, so you can read the whole thing.
+* Linux fix. Somebody else on the same PC could keep PinPoint from starting.
+* The Privacy section on this page is more exact about what PinPoint looks at and what it saves.
+
 ## 4.4.3
 
 *December 17, 2026*

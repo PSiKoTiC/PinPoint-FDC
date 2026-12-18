@@ -63,7 +63,7 @@ PinPoint can update itself:
 * **When you want to:** click **Check for Updates** in Settings. In the Lite, right click its icon.
 * **On its own:** turn on **Check for updates automatically** in the same place. PinPoint then asks you when there's a new one.
 
-It shows you what's new, the download size and the checksum, and only downloads if you say so. If you dismiss a version, it won't bring that one up again. You can still get it with Check for Updates.
+It shows you what's new and the download size, and only downloads if you say so. If you dismiss a version, it won't bring that one up again. You can still get it with Check for Updates.
 
 You can also download the new file from here and swap it in. Your settings carry over either way. Copies older than 4.3.59 can't update themselves, so swap those by hand.
 
@@ -88,7 +88,7 @@ Only for updates and the HD maps, and only if you want it to.
 * Automatic checks are off until you turn them on in Settings (in the Lite, in the menu of its icon). Even then it asks before it downloads a new version.
 * The Check for Updates button checks once, when you click it.
 * The HD maps are off until you switch them on in the full app's Settings. It tells you how big the download is and asks first.
-* All it does is download from this GitHub page: a short file that says what the newest version is, the new version itself if you take it, and the HD maps if you want them. It doesn't send your settings or anything about your PC. The HD maps have to fit your version, so the address it asks for them names that version. GitHub sees your IP address, just like when you open this page in a browser.
+* All it does is download from this GitHub page: a short file that says what the newest version is, the new version itself if you take it, and the HD maps if you want them. It doesn't send your settings or anything about your PC. The HD maps and the small updates have to fit your version, so what it asks GitHub for shows which version you have. GitHub sees your IP address, just like when you open this page in a browser. On Windows, Windows itself may also ask the company behind GitHub's certificate whether it's still valid, so nobody can pose as GitHub.
 * Copies older than 4.3.59 don't have the update feature, so they never go online at all.
 
 ### What it saves
@@ -101,14 +101,14 @@ PinPoint keeps one small settings file on your PC, so everything is how you left
 | Your last gun, target and Control Zone on each map | When you set them |
 | Your saved targets and the names you gave them | When you save a target |
 | Your last ten targets and the time you set them | When you set a target |
-| Your screen size and a few height numbers, used to place your gun more exactly | When PinPoint reads your hull |
+| Your screen size, where your gun was, the height there and the time, used to place your gun more exactly (the last few dozen) | When PinPoint reads your hull |
 | A flag that you dismissed an update, so it won't ask again | When you click Dismiss |
-| A flag that the old version is queued to be deleted | When you update |
+| Where the old version's file is, so it can be deleted (that's a path on your PC, so it can have your Windows user name in it) | When you update |
 | A flag that the HD maps are queued to be deleted | When you turn HD maps off while the file is in use |
 
-Anything that's queued is deleted the next time PinPoint starts, and its flag is cleared.
+Anything that's queued is deleted the next time PinPoint starts, and its line in the file goes too.
 
-There's a backup copy right next to it in case the file gets damaged.
+There's a backup copy right next to it in case the file gets damaged. If it ever does, the damaged one is kept there too, as `settings.unreadable.json`.
 
 It's plain text, so you can open it, read it or delete it whenever you want:
 
@@ -130,9 +130,10 @@ The rounds you log are never saved. They're gone when you start a new match or c
 
 None of this is saved or sent. It's used on the spot and forgotten.
 
-* **Your clipboard**, only while it's waiting for coordinates you're about to copy or for a screenshot of your tank's gauge. Anything else you copy is ignored.
-* **A small piece of the game's screen** around the tank gauge, only when you press the key for it.
-* **Which window is in front**, so the hotkeys and the floating windows know when you're in the game.
+* **Your clipboard**, only while it's waiting for coordinates you're about to copy or for a screenshot of your tank's gauge. If you copy some other text while it's waiting, it shows the first few words for a moment so you can see what went wrong. Passwords copied from a password manager or a browser that marks them are never shown. The rest of the time it ignores what you copy.
+* **A small piece of the game's screen** around the tank gauge, only when you press the key for it. On KDE the desktop hands over a picture of the whole game window, and PinPoint keeps just that piece.
+* **Which window is in front**, so the hotkeys and the floating windows know when you're in the game. If it can't tell by the window, it looks the program's name up in the system's list of running programs. It never opens another program.
+* **Where your mouse pointer is and whether it's hidden**, while a floating window is open, so clicks in the game don't land on it.
 * **One Windows setting**, the one that decides who gets your Print Screen key. It only reads it and never changes it.
 * **Your hotkeys on KDE.** It asks KDE whether one of PinPoint's keys is already taken. In some games it also borrows its keys from KDE while you play, and hands them back when you leave the game.
 
@@ -142,14 +143,14 @@ PinPoint never reads or changes the game's memory or files.
 
 Delete the program file and the `%LocalAppData%\PinPointFDC` folder. If you updated and never opened the new version, there's also a file ending in `.old-version` next to the program. That's all there is.
 
-On Linux, delete the program file and the `~/.config/pinpointfdc` folder, and the files called `pinpointfdc` in `~/.local/share/applications` and `~/.local/share/icons`.
+On Linux, delete the program file and the `~/.config/pinpointfdc` folder, and the files called `pinpointfdc` in `~/.local/share/applications` and `~/.local/share/icons` (`pinpointfdc-lite` for the Lite).
 
 ## Is my copy real?
 
 The only official place to get PinPoint FDC is this page: [github.com/PSiKoTiC/PinPoint-FDC](https://github.com/PSiKoTiC/PinPoint-FDC). If you got it anywhere else, or you're reading this on another page, check your copy before you run it.
 
 1. Every release lists the SHA-256 of each file. Open PowerShell in your download folder, run `Get-FileHash PinPointFDC.exe` and compare the two. On Linux, open a terminal there and run `sha256sum PinPointFDC-Linux`.
-2. Every release is also signed. Put [Verify-PinPoint.ps1](Verify-PinPoint.ps1) next to the file, right click it and pick **Run with PowerShell**. It should say GENUINE. On Linux, the full app shows GENUINE in its bottom right corner.
+2. Every release is also signed. Put [Verify-PinPoint.ps1](Verify-PinPoint.ps1) next to the file, right click it and pick **Run with PowerShell**. It should say GENUINE and name the file you're about to run. Take the script from this page, never from whoever gave you the program. On Linux, the full app shows GENUINE in its bottom right corner.
 3. The key it shows should be `2097-44E5-5249-38FE-0ECF`.
 
 PinPoint never asks for admin rights, a login or money, and it never asks you to turn off your antivirus. If yours does, it isn't PinPoint.
