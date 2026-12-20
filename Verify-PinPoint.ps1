@@ -18,7 +18,7 @@ never asks you to switch your antivirus off: whatever does is not PinPoint, even
 The script names any program file it finds beside the exe: versions up to 4.3.57 could be made to load one. It also says
 where the file it checked lies: that must be the one you are about to start.
 
-The program checks itself too (the badge left of the version, bottom right; click it to check another file). A copy
+The program checks itself too (the badge left of the version, bottom right). A copy
 whose code was rewritten could fake that badge; this script cannot be faked by the copy it checks.
 #>
 param([string]$Exe, [switch]$NoPause)

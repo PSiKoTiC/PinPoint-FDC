@@ -2,6 +2,21 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.5.0
+
+*December 20, 2026*
+
+* A modern look. Each team gets its own style of buttons and panels, and they move when you use them. The look you know is still there and it's called Classic now. Switch any time in Settings, under UI Style. If you update you keep Classic until you try the new one.
+* Clicking PinPoint while you play is explained now, in the tutorial and the guide. Press the key left of 1 and the mouse is yours, press it again and you're back in the game.
+* Tank fix for close targets. Some nearby targets got no firing solution, or a message to move closer when you were already too close. Your tank's tilt counts for close targets now too, so you can hit more of them.
+* When a target is only too close for a level tank, PinPoint says so in amber. Let it read your tank's tilt before you drive off, the shot may be there after all.
+* Mortar shots take the height of your target into account. You'll notice it most on hills.
+* DISTANCE is now the distance to set in your sight, for both weapons. Use the distance or the mils, whichever you like better. It's the same shot.
+* After PinPoint reads your tank's tilt, shots land a little closer on average, even if your aim is off by a hair.
+* PinPoint Lite has its own settings window. Right click its tray icon to change keys, size and language. You don't need the full version for that anymore.
+* The GENUINE badge only speaks for the copy you're running, so clicking it does nothing now. Not sure about a copy? Get a fresh one from the official page.
+* A few small drawing fixes, like grid lines that went missing around a panel, long words that touched the edge of a button, and Settings keeping the old colors after you switched teams.
+
 ## 4.4.4
 
 *December 18, 2026*
