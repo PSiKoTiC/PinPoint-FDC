@@ -2,6 +2,16 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.5.1
+
+*December 23, 2026*
+
+* See at a glance which window has focus. The Firing Solution window gets a bright border with a soft glow in your team's color while it has focus, and it goes out once you're back in the game. The large sight and the Lite do it too.
+* On the New Match screen a map's button lights up when you point anywhere on its card, the picture too, not only on the button itself.
+* The X and Y boxes take full width digits now (Chinese, Japanese or Korean input), just like a position you copy.
+* The red WRONG MAP? warning is shorter. When it doesn't fit on one line, the whole message goes under it now and not just the last word.
+* Code speed optimizations. You'll notice it most on a PC without a working graphics card, where moving the map is a lot smoother now, on Windows and on Linux.
+
 ## 4.5.0
 
 *December 20, 2026*

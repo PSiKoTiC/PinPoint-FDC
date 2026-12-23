@@ -48,7 +48,7 @@ New here? You start with Modern. If you update from an older version you keep Cl
 
 ### Clicking PinPoint while you play
 
-Press the key left of 1 (the one with ` and ~ on a US keyboard). The game lets go of the mouse and you can click PinPoint. Press it again and you're back in the game. You can pick another key in Settings.
+Press the key left of 1 (the one with ` and ~ on a US keyboard). The game lets go of the mouse and you can click PinPoint. While the Firing Solution window has focus, it has a bright, glowing border in your team's color. Press the key again and you're back in the game. You can pick another key in Settings.
 
 ### Running it on Windows
 
