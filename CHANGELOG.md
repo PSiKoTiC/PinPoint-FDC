@@ -8,6 +8,7 @@ What changed in each version of PinPoint FDC, newest first.
 
 * The bright border goes around the whole Firing Solution window again. After a shot it could stop partway down the window, in the Lite too.
 * The guide inside PinPoint is clearer about which window has focus.
+* Merry Christmas Everyone
 
 ## 4.5.1
 
