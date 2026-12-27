@@ -2,6 +2,14 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.5.3
+
+*December 26, 2026*
+
+* PinPoint reads your tank's tilt in more places now. Bright ground, dry grass or pale metal behind the gauge could stop it before. It gets the tilt wrong less often too.
+* The tank gauge in the tutorial looks more like the one in the game now.
+* The guide tells you what can still get in the way when it says HULL NOT READ.
+
 ## 4.5.2
 
 *December 24, 2026*
