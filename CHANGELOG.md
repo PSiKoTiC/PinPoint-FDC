@@ -2,6 +2,12 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.5.4
+
+*December 29, 2026*
+
+* PinPoint takes less of your PC in the seconds after a new target, gun position or tilt reading. Slower PCs should gain the most from it.
+
 ## 4.5.3
 
 *December 26, 2026*
