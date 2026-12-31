@@ -2,6 +2,19 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.5.5
+
+*December 31, 2026*
+
+* PinPoint uses less memory in a long session.
+* Code speed optimizations.
+* The large sight always shows the newest solution now. After you switched between LOW and HIGH, or dragged a marker on the map, it could keep showing the old one.
+* If PinPoint loses your graphics card, after a driver update for example, it goes back to using it by itself. Before, you could have to restart PinPoint.
+* On a 4K or larger screen with everything set to a small size, the map could keep loading the same pieces over and over. It loads them once now.
+* The tip on LOW or HIGH could come back in the old language after you switched to another one. That's fixed.
+* Linux fixes. The tray icon comes back when your desktop's tray restarts, an open list closes when you click another program, and PinPoint keeps listening to the mouse when one of its windows closes while you hold a button.
+* Linux, KDE. PinPoint's window no longer grows past the screen when you change your display's scaling while it's open.
+
 ## 4.5.4
 
 *December 29, 2026*
