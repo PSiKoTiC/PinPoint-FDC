@@ -2,6 +2,16 @@
 
 What changed in each version of PinPoint FDC, newest first.
 
+## 4.5.6
+
+*January 2, 2027*
+
+* PinPoint doesn't ask if you have the right map any more when the picture of your tank already showed that you do. It asked every time a target was just out of reach because of its height. The warning for a wrong map works as before.
+* The guide has a picture of the tank's sight now that shows where each mil is between two marks, and three easy ones to remember.
+* Lonestar and Manticore get their own touch in the modern look. Blue has a lit lamp with its beam, green has its glowing liquid. You'll see them in the main window and in the Firing Solution window, in the Lite too.
+* The offset row in the Firing Solution window has more room, in every language. Longer numbers could run into each other before, or get cut off.
+* In some languages the title above the gunner sight could slip under the buttons next to it. That's fixed.
+
 ## 4.5.5
 
 *December 31, 2026*
